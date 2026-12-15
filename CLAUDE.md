@@ -75,3 +75,8 @@ tests/
 1. Diff the endpoints and schemas in `exa-spec.yaml` against `commands/types.ts` enums and the body builders.
 2. Add flags to `STRING_FLAGS`, `BOOLEAN_FLAGS`, or `MULTIPLE_FLAGS` (repeatable) in `commands/types.ts` (`CliArgs` is derived from them), then `help.ts`, README, llms.txt, and `skills/exacli/`.
 3. Beta features need their `Exa-Beta` token (see `types.ts`).
+
+## Secrets
+
+- Never put a real credential in code, tests, fixtures or docs. Use an obvious dummy such as `00000000-0000-4000-8000-000000000000` or `test-api-key`.
+- Pre-commit runs gitleaks and `scripts/check-env-secrets.sh`, which blocks any value from the local `.env`. CI runs gitleaks over the full history. Do not bypass with `--no-verify`.
